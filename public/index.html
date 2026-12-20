@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codex Gojo — Light RGB User Panel</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <meta name="theme-color" content="#8b5cf6" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <main class="phone-shell">
+    <!-- Top App Header -->
+    <header class="app-header">
+      <div class="brand-row">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="cgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00e5ff" />
+                <stop offset="50%" stop-color="#8b5cf6" />
+                <stop offset="100%" stop-color="#ec4899" />
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="29" stroke="url(#cgGrad)" stroke-width="3" fill="rgba(255,255,255,0.9)" />
+            <path d="M21 49 C18 43, 19 35, 23 30 L18 27 L24 24 L20 19 L27 20 L26 13 L32 18 L38 12 L38 19 L46 17 L41 23 L48 25 L42 29 C45 31, 46 34, 44 37 L38 37 L41 40 L35 41 C34 45, 36 48, 42 50" fill="url(#cgGrad)" fill-opacity="0.16" stroke="url(#cgGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M34 31 L43 32 L40 35 L34 34" fill="none" stroke="url(#cgGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <polygon points="33,25 37,24 36,27" fill="url(#cgGrad)" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">@CODEXGOJO7</div>
+          <div class="brand-sub">DREAM • CODE • GROW</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="statusPill" class="status-pill running">
+          <span class="dot"></span>
+          <span id="statusPillText">RUNNING</span>
+        </span>
+        <button id="btnOpenSettings" class="icon-btn" title="API & Key Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Persistent Key Timer Bar (shown across ALL console areas) -->
+    <section id="keyTimerBar" class="key-timer-bar hidden">
+      <div class="key-timer-progress" id="keyTimerProgress"></div>
+      <div class="key-timer-row">
+        <span>Total: <strong id="keyTotalText">30d 00:00:00</strong></span>
+        <span>Elapsed: <strong id="keyElapsedText">00:00:00</strong></span>
+        <span>Remaining: <strong id="keyRemainingText">30d 00:00:00</strong></span>
+      </div>
+      <div class="key-meta-row">
+        <span class="key-code-badge" id="keyCodeBadge">NO KEY</span>
+        <span class="api-sync-badge" id="apiSyncBadge">API: Local Mode</span>
+      </div>
+    </section>
+
+    <!-- SCREEN 1: SYSTEM SETUP -->
+    <section id="screen-setup" class="screen active">
+      <div class="screen-heading">
+        <h1>SYSTEM SETUP</h1>
+        <p>Complete these 3 steps before launching</p>
+      </div>
+
+      <div class="setup-cards">
+        <div class="rgb-card setup-card">
+          <div class="setup-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="7" width="18" height="10" rx="2" />
+              <path d="M22 11v2M10 10l-2 2h3l-2 2" />
+            </svg>
+          </div>
+          <div class="setup-info">
+            <h3>Battery Optimization</h3>
+            <p>Disable battery restrictions for uninterrupted runtime</p>
+          </div>
+          <div class="setup-action">
+            <label class="switch">
+              <input type="checkbox" id="chkBattery" />
+              <span class="slider"></span>
+            </label>
+            <button id="btnBatteryAllow" class="pill-grad-btn sm">ALLOW</button>
+          </div>
+        </div>
+
+        <div class="rgb-card setup-card">
+          <div class="setup-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12a9 9 0 1 1-3-6.7" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+          </div>
+          <div class="setup-info">
+            <h3>Run in Background</h3>
+            <p>Enable persistent background foreground service</p>
+          </div>
+          <div class="setup-action">
+            <button id="btnBgEnable" class="pill-grad-btn sm">ENABLE</button>
+          </div>
+        </div>
+
+        <div class="rgb-card setup-card">
+          <div class="setup-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+              <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+          </div>
+          <div class="setup-info full">
+            <h3>Install All Packages</h3>
+            <p>Auto-detect and install required dependencies &amp; libraries</p>
+            <div class="pkg-progress-wrap">
+              <div class="pkg-progress-track">
+                <div id="pkgProgressBar" class="pkg-progress-fill" style="width: 15%"></div>
+              </div>
+              <button id="btnInstallAll" class="pill-grad-btn sm">INSTALL ALL</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="btnContinueConsole" class="primary-grad-btn">CONTINUE TO CONSOLE</button>
+    </section>
+
+    <!-- SCREEN 2: GUILD LAUNCHER -->
+    <section id="screen-launcher" class="screen">
+      <div class="launcher-hero">
+        <div class="hero-title-row">
+          <span class="hero-title">Codex <strong>Gojo</strong></span>
+          <span class="hero-badge">GUILD LAUNCHER</span>
+        </div>
+      </div>
+
+      <!-- Region Tabs -->
+      <div class="region-tabs" id="regionTabs">
+        <button class="region-tab active" data-region="India">India</button>
+        <button class="region-tab" data-region="Bangladesh">Bangladesh</button>
+        <button class="region-tab" data-region="Nepal">Nepal</button>
+        <button class="region-tab" data-region="Pakistan">Pakistan</button>
+      </div>
+
+      <div class="rgb-card form-card">
+        <div class="field-group">
+          <label for="regionSelect">Region:</label>
+          <select id="regionSelect" class="rgb-input">
+            <option value="India">Region: IND / Asia</option>
+            <option value="Bangladesh">Region: BD / Asia</option>
+            <option value="Nepal">Region: NP / Asia</option>
+            <option value="Pakistan">Region: PK / Asia</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="guildIdInput">Guild ID:</label>
+          <input id="guildIdInput" type="text" class="rgb-input mono" placeholder="e.g. 304829105" value="304829105" />
+        </div>
+
+        <div class="limit-notice">
+          Single-Squad Limit: <strong>1 squad (4 IDs)</strong> active at a time
+        </div>
+
+        <div id="activeSquadBlockBanner" class="active-warning hidden">
+          <span>An active squad is already running. Stop &amp; Delete it first to start a new one.</span>
+          <button id="btnGoToActiveSquad" class="link-btn">Open Active Squad →</button>
+        </div>
+
+        <button id="btnStartSquad" class="primary-grad-btn round">START</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: ACTIVE SQUAD (4 SLOTS) -->
+    <section id="screen-squad" class="screen">
+      <div class="section-header-row">
+        <h2>Codex Gojo — Active Squad</h2>
+        <span id="squadStateBadge" class="squad-badge active">ACTIVE</span>
+      </div>
+
+      <div id="squadEmptyState" class="rgb-card empty-card hidden">
+        <p>No active squad found.</p>
+        <button id="btnBackToLauncherFromEmpty" class="pill-grad-btn">Go to Guild Launcher</button>
+      </div>
+
+      <div id="squadSlotsContainer" class="slots-grid"></div>
+
+      <div id="squadActionsRow" class="squad-actions-row">
+        <button id="btnToggleSquadRun" class="primary-grad-btn">Stop / Start</button>
+        <button id="btnDeleteSquad" class="danger-outline-btn">
+          <span>Delete Squad</span>
+          <small>Redirects to Main Guild Launcher</small>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: MATCH-IN-PROGRESS DASHBOARD -->
+    <section id="screen-dashboard" class="screen">
+      <div class="section-header-row">
+        <h2>MATCH-IN-PROGRESS DASHBOARD</h2>
+      </div>
+
+      <!-- Match Metrics -->
+      <div class="rgb-card panel-card">
+        <div class="panel-label">MATCH METRICS</div>
+        <div class="metrics-3col">
+          <div class="metric-box">
+            <div class="metric-title">MATCHES STARTED</div>
+            <div class="metric-val cyan" id="metricStarted">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-title">MATCHES REMAINING</div>
+            <div class="metric-val purple" id="metricRemaining">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-title">IN-GAME COUNTS</div>
+            <div class="metric-val pink" id="metricInGame">0</div>
+            <div class="metric-sub" id="metricInGameSub">Idle (0/squad)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Session Telemetry (Real Live Data) -->
+      <div class="rgb-card panel-card">
+        <div class="panel-label">SESSION TELEMETRY (LIVE)</div>
+        <div class="telemetry-grid">
+          <div class="tele-item">
+            <div class="tele-title">CPU LOAD:</div>
+            <div class="tele-row">
+              <strong id="teleCpu">--%</strong>
+              <svg id="sparkCpu" class="sparkline" viewBox="0 0 80 24"></svg>
+            </div>
+          </div>
+          <div class="tele-item">
+            <div class="tele-title">MEMORY USAGE:</div>
+            <div class="tele-mem-val" id="teleMem">-- GB / -- GB</div>
+            <div class="pkg-progress-track">
+              <div id="teleMemBar" class="pkg-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="tele-item">
+            <div class="tele-title">PING:</div>
+            <div class="tele-row">
+              <strong id="telePing">-- ms</strong>
+              <svg id="sparkPing" class="sparkline" viewBox="0 0 80 24"></svg>
+            </div>
+          </div>
+          <div class="tele-item">
+            <div class="tele-title">PACKET LOSS:</div>
+            <div class="tele-row">
+              <strong id="teleLoss">0.00%</strong>
+              <svg id="sparkLoss" class="sparkline" viewBox="0 0 80 24"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live System Logs -->
+      <div class="rgb-card panel-card">
+        <div class="panel-label-row">
+          <span class="panel-label">LIVE SYSTEM LOGS</span>
+          <button id="btnClearLogs" class="tiny-link">Clear</button>
+        </div>
+        <div id="liveLogsBox" class="logs-box"></div>
+      </div>
+
+      <!-- Active Squad Controls -->
+      <div class="rgb-card panel-card">
+        <div class="panel-label">ACTIVE SQUAD CONTROLS</div>
+        <div class="ctrl-sub" id="dashSquadSummary">No active squad</div>
+        <div class="ctrl-btns">
+          <button id="btnDashViewSquad" class="pill-grad-btn blue">VIEW SQUAD</button>
+          <button id="btnDashEmergencyPause" class="pill-grad-btn pink">EMERGENCY PAUSE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav id="bottomNav" class="bottom-nav hidden">
+      <button class="nav-btn active" data-screen="launcher">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+        <span>Launcher</span>
+      </button>
+      <button class="nav-btn" data-screen="squad">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+        <span>Squad</span>
+      </button>
+      <button class="nav-btn" data-screen="dashboard">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" /><rect x="14" y="3" width="7" height="5" /><rect x="14" y="12" width="7" height="9" /><rect x="3" y="16" width="7" height="5" /></svg>
+        <span>Dashboard</span>
+      </button>
+    </nav>
+  </main>
+
+  <!-- MODAL 1: KEY ACTIVATION -->
+  <div id="modalKeyActivation" class="modal-backdrop hidden">
+    <div class="rgb-card modal-card">
+      <div class="modal-brand">
+        <span class="modal-title-brand">Codex Gojo</span>
+      </div>
+      <h2>Key Activation</h2>
+      <div class="field-group">
+        <label for="licenseKeyInput">License Key</label>
+        <input id="licenseKeyInput" type="text" class="rgb-input mono" placeholder="CG-XXXX-XXXX-XXXX" />
+      </div>
+      <div class="duration-select-row">
+        <span class="duration-pill">Duration:
+          <select id="licenseDurationSelect" class="inline-select">
+            <option value="1">1 Day</option>
+            <option value="7">7 Days</option>
+            <option value="30" selected>30 Days</option>
+          </select>
+        </span>
+        <button id="btnGenDemoKey" class="tiny-link" type="button">Generate Sample Key</button>
+      </div>
+      <button id="btnActivateKey" class="primary-grad-btn">ACTIVATE</button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ID GENERATION & GUILD ENTRY -->
+  <div id="modalSquadProgress" class="modal-backdrop hidden">
+    <div class="modal-stack">
+      <div class="rgb-card modal-card compact">
+        <h3>ID Generation</h3>
+        <p class="muted">Generating unique session identifier...</p>
+        <div class="grad-bar-track">
+          <div id="genIdBar" class="grad-bar-fill" style="width: 0%">
+            <span id="genIdPct">0%</span>
+          </div>
+        </div>
+        <div id="genSessionIdText" class="mono-id-line">ID-XXXX-XXX-XXX-X</div>
+      </div>
+
+      <div class="rgb-card modal-card compact">
+        <h3>Guild Entry</h3>
+        <p class="muted">Connecting to selected guild server...</p>
+        <div class="grad-bar-track">
+          <div id="guildEntryBar" class="grad-bar-fill" style="width: 0%">
+            <span id="guildEntryPct">0%</span>
+          </div>
+        </div>
+        <div class="entry-steps-row">
+          <div class="entry-step" id="stepVerified"><span class="step-dot"></span> Verified</div>
+          <div class="entry-step" id="stepJoining"><span class="step-dot"></span> Joining</div>
+          <div class="entry-step" id="stepSyncing"><span class="step-dot"></span> Syncing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: SYSTEM MAINTENANCE -->
+  <div id="modalMaintenance" class="modal-backdrop hidden">
+    <div class="rgb-card modal-card center">
+      <h2>System Maintenance</h2>
+      <div class="maint-icon">
+        <svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="url(#cgGrad)" stroke-width="1.8">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      </div>
+      <p>We are currently performing scheduled updates or API connection is paused.</p>
+      <div class="maint-btns">
+        <button id="btnRetryConnect" class="pill-grad-btn blue">Retry Connecting</button>
+        <button id="btnDismissMaint" class="pill-grad-btn pink">New Update Available</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: SETTINGS & DATAVAULT API -->
+  <div id="modalSettings" class="modal-backdrop hidden">
+    <div class="rgb-card modal-card">
+      <div class="section-header-row">
+        <h2>API &amp; Key Settings</h2>
+        <button id="btnCloseSettings" class="tiny-link">Close</button>
+      </div>
+
+      <div class="field-group">
+        <label for="dvBaseUrlInput">DataVault API URL</label>
+        <input id="dvBaseUrlInput" type="url" class="rgb-input mono" value="https://c4rk9wjxhd.apps.bot-hosting.cloud" />
+      </div>
+
+      <div class="field-group">
+        <label for="dvApiKeyInput">DataVault x-api-key</label>
+        <input id="dvApiKeyInput" type="password" class="rgb-input mono" placeholder="dv_live_..." />
+      </div>
+
+      <div id="dvTestResult" class="api-test-msg hidden"></div>
+
+      <div class="settings-btns">
+        <button id="btnSaveApiSettings" class="primary-grad-btn">Save &amp; Test API</button>
+        <button id="btnOpenKeyModalFromSettings" class="pill-grad-btn">Change License Key</button>
+        <button id="btnTriggerMaint" class="danger-outline-btn sm">Preview Maintenance Screen</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

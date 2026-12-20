@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="cgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#f8fafc"/>
+  <circle cx="256" cy="256" r="218" fill="none" stroke="url(#cgGrad)" stroke-width="18"/>
+  <!-- Dragon Head & Crest -->
+  <path d="M168 386 C150 340, 152 280, 182 238 L148 214 L188 198 L164 156 L216 168 L206 110 L254 148 L296 104 L298 156 L354 142 L322 188 L374 202 L328 228 C346 244, 356 268, 344 288 L302 288 L322 308 L280 314 C272 342, 290 368, 330 388 C280 398, 224 398, 168 386 Z"
+        fill="url(#cgGrad)" opacity="0.16"/>
+  <path d="M168 386 C150 340, 152 280, 182 238 L148 214 L188 198 L164 156 L216 168 L206 110 L254 148 L296 104 L298 156 L354 142 L322 188 L374 202 L328 228 C346 244, 356 268, 344 288 L302 288 L322 308 L280 314 C272 342, 290 368, 330 388"
+        fill="none" stroke="url(#cgGrad)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dragon Jaw & Eye -->
+  <path d="M268 242 L338 250 L318 274 L268 268" fill="none" stroke="url(#cgGrad)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="266,204 294,196 286,216" fill="url(#cgGrad)"/>
+  <!-- Neck Scales -->
+  <path d="M196 288 C216 280, 232 292, 228 310 M190 330 C214 322, 232 334, 228 354" fill="none" stroke="url(#cgGrad)" stroke-width="12" stroke-linecap="round"/>
+</svg>
