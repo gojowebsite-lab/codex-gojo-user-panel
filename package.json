@@ -1,0 +1,14 @@
+{
+  "name": "codex-gojo-user-panel",
+  "version": "1.0.0",
+  "description": "Codex Gojo Light RGB User Panel with DataVault Cloud API v2 integration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0"
+  }
+}

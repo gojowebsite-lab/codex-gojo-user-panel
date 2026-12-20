@@ -1,0 +1,8 @@
+{
+  "appId": "com.codexgojo.userpanel",
+  "appName": "Codex Gojo",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https"
+  }
+}
